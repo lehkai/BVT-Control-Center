@@ -2,6 +2,9 @@
 
 Mobile-first Web-App/PWA fuer Organisation, Helferkoordination und Live-Betrieb des Bergstraesser Volleyballturniers.
 
+Aktueller Infrastruktur- und Deployment-Stand:
+[PROJECT_STATUS.md](PROJECT_STATUS.md)
+
 ## Stack
 
 - Next.js App Router
@@ -105,3 +108,11 @@ update public.profiles
 set role = 'admin'
 where email = 'deine-mail@example.com';
 ```
+
+## Deployment
+
+- GitHub: https://github.com/lehkai/BVT-Control-Center
+- Vercel Production: https://bvt-control-center.vercel.app
+- Supabase: https://ukcjqfhtkcaqbooklmia.supabase.co
+
+Details stehen in [PROJECT_STATUS.md](PROJECT_STATUS.md).
