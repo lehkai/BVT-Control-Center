@@ -162,8 +162,6 @@ Noch nicht als Migration vorhanden:
 
 ## 6. Bekannte Risiken und offene Nachweise
 
-- Die meisten aktuellen Fachfunktionen sowie Migration `0002` sind noch nicht
-  committed oder deployed.
 - Das Kernschema ist nicht in der Supabase-Migration-History registriert,
   obwohl Tabellen und Seed-Daten vorhanden sind.
 - Es gibt keine automatisierte Testsuite; die Verifikation besteht derzeit aus
@@ -178,8 +176,6 @@ Noch nicht als Migration vorhanden:
   geschuetzten `areas`-Policy nicht aufloesen.
 - Bereichs- und Stationsleitungen besitzen derzeit denselben vollen
   Orga-Zugriff wie `orga`.
-- Das aktuelle lokale Frontend ist noch nicht nach Vercel deployed; Production
-  zeigt weiterhin den alten Platzhalter-Stand.
 - Das Supabase-Projekt war beim P0-Review `INACTIVE` und wurde fuer die weitere
   Verifikation erfolgreich wiederhergestellt.
 - Der Security Advisor meldet weiterhin, dass angemeldete Nutzer die
@@ -209,12 +205,27 @@ Am 2026-06-11 im lokalen Workspace erfolgreich:
   geloescht
 - `/orga/feedback` ohne aktive Session: korrekte Weiterleitung zu
   `/login?next=%2Forga%2Ffeedback`; authentifizierte Sichtung bleibt offen
+- Production-Smoke-Test gegen `https://bvt-control-center.vercel.app`:
+  - `/h/stations`: echte Stationsdaten sichtbar
+  - `/h/info`: echte Wissensartikel sichtbar
+  - `/h/feedback`: Formular und echte Stationsauswahl sichtbar
+  - `/orga/feedback`: ohne Session korrekte Weiterleitung zum Login
 
 Der Production Build erzeugt 25 Routen. Dynamische Kernrouten fuer Aufgaben,
 Incidents, Feedback, Wissen, Bereiche, Stationen und Live-Ansicht werden
 erfolgreich gebaut.
 
-## 8. Dokumentationsregeln
+## 8. Deployment
+
+Der verifizierte Funktionsstand wurde am 2026-06-11 aus `main` deployed:
+
+- Git-Commit: `9b0647341af6b3c56b9a058ab9afec92cc2028db`
+- Vercel-Projekt: `bvt-control-center`
+- Production-URL: `https://bvt-control-center.vercel.app`
+- Deployment-ID: `dpl_5pbKmThbCwrqRrdRR1arNSZ5U8Zg`
+- Deployment-Status: `READY`
+
+## 9. Dokumentationsregeln
 
 - Produktziel und dauerhafte Anforderungen: `docs/PROJECT_SPECIFICATION.md`
 - Aktueller lokaler und verifizierter Stand: `PROJECT_STATUS.md`

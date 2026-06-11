@@ -37,8 +37,8 @@ und produktionsfaehig.
 - [ ] Feedback-Sichtung in der Orga-Ansicht mit echter Login-Session
   end-to-end testen.
 - [ ] Login und Orga-Routenschutz mit einem freigeschalteten Nutzer testen.
-- [ ] Aktuellen Stand committen und nach Vercel deployen.
-- [ ] Production-Routen, Supabase-Migrationen und Deployment-ID in
+- [x] Aktuellen Stand committen und nach Vercel deployen.
+- [x] Production-Routen, Supabase-Migrationen und Deployment-ID in
   `PROJECT_STATUS.md` dokumentieren.
 
 Definition of Done:
