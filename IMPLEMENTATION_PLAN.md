@@ -1,5 +1,8 @@
 # Implementierungsplan
 
+> Historischer Phasenplan der initialen Projektplanung. Der aktuelle,
+> priorisierte Umsetzungsplan steht in `PROJECT_PLAN.md`.
+
 ## Phase 0 – Projektinitialisierung
 
 Ziel:

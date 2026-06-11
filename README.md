@@ -2,8 +2,15 @@
 
 Mobile-first Web-App/PWA fuer Organisation, Helferkoordination und Live-Betrieb des Bergstraesser Volleyballturniers.
 
-Aktueller Infrastruktur- und Deployment-Stand:
-[PROJECT_STATUS.md](PROJECT_STATUS.md)
+Verbindliche Projektgrundlage fuer Menschen und AI Agents:
+
+- [Projektspezifikation](docs/PROJECT_SPECIFICATION.md)
+- [Aktueller Projektstatus](PROJECT_STATUS.md)
+- [Project Plan](PROJECT_PLAN.md)
+- [Agent Handoff](docs/AGENT_HANDOFF.md)
+
+Die Projektspezifikation beschreibt das stabile Soll. Der Projektstatus ist das
+laufende Ist-Dokument; der Project Plan enthaelt die priorisierte offene Arbeit.
 
 ## Stack
 
@@ -99,7 +106,10 @@ Variables gesetzt sind.
 SQL-Dateien liegen unter [src/db](src/db):
 
 1. `src/db/migrations/0001_phase_1_core_schema.sql`
-2. `src/db/seed/0001_bvt_2026_demo.sql`
+2. `src/db/migrations/0002_feedback_loop.sql`
+3. `src/db/migrations/0003_p0_security_hardening.sql`
+4. `src/db/migrations/0004_p0_policy_roles.sql`
+5. `src/db/seed/0001_bvt_2026_demo.sql`
 
 Neue Auth-User werden automatisch als `viewer` in `profiles` angelegt. Fuer den ersten Admin nach dem Login:
 

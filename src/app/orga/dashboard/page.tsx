@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SectionHeader } from "@/components/ui/section-header";
 import { getDashboardMetrics } from "@/lib/data/dashboard";
 
@@ -8,21 +9,25 @@ export default async function DashboardPage() {
       label: "Offene Aufgaben",
       value: String(metrics.openTasks),
       hint: "Nicht erledigte Aufgaben",
+      href: "/orga/tasks",
     },
     {
       label: "Kritische Punkte",
       value: String(metrics.criticalTasks),
       hint: "Prioritaet urgent/critical",
+      href: "/orga/tasks?priority=urgent-critical",
     },
     {
       label: "Live-Meldungen",
       value: String(metrics.openIncidents),
       hint: "Nicht geloeste Incidents",
+      href: "/orga/incidents",
     },
     {
       label: "Stationen rot",
       value: String(metrics.redStations),
       hint: "Live-Status red",
+      href: "/orga/stations",
     },
   ];
 
@@ -41,14 +46,15 @@ export default async function DashboardPage() {
       ) : null}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {dashboardCards.map((card) => (
-          <article
+          <Link
             key={card.label}
-            className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm"
+            className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm hover:border-emerald-200 hover:shadow-md"
+            href={card.href}
           >
             <p className="text-sm font-medium text-stone-600">{card.label}</p>
             <p className="mt-3 text-3xl font-semibold">{card.value}</p>
             <p className="mt-2 text-xs leading-5 text-stone-500">{card.hint}</p>
-          </article>
+          </Link>
         ))}
       </div>
     </>

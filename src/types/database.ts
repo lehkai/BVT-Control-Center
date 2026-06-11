@@ -39,6 +39,24 @@ export type IncidentPriority = "low" | "medium" | "high" | "critical";
 
 export type StationStatus = "not_started" | "green" | "yellow" | "red" | "done";
 
+export type FeedbackStatus =
+  | "new"
+  | "reviewed"
+  | "converted"
+  | "rejected"
+  | "closed";
+
+export type FeedbackSeverity = "low" | "medium" | "high" | "critical";
+
+export type FeedbackSourceType =
+  | "participant"
+  | "helper"
+  | "orga"
+  | "area_lead"
+  | "document"
+  | "email"
+  | "form";
+
 export type Database = {
   public: {
     Tables: {
@@ -60,6 +78,7 @@ export type Database = {
           year: number;
         };
         Update: Partial<Database["public"]["Tables"]["events"]["Row"]>;
+        Relationships: [];
       };
       profiles: {
         Row: {
@@ -77,6 +96,7 @@ export type Database = {
           user_id: string;
         };
         Update: Partial<Database["public"]["Tables"]["profiles"]["Row"]>;
+        Relationships: [];
       };
       areas: {
         Row: {
@@ -96,6 +116,7 @@ export type Database = {
           slug: string;
         };
         Update: Partial<Database["public"]["Tables"]["areas"]["Row"]>;
+        Relationships: [];
       };
       stations: {
         Row: {
@@ -119,6 +140,7 @@ export type Database = {
           slug: string;
         };
         Update: Partial<Database["public"]["Tables"]["stations"]["Row"]>;
+        Relationships: [];
       };
       tasks: {
         Row: {
@@ -145,6 +167,28 @@ export type Database = {
           title: string;
         };
         Update: Partial<Database["public"]["Tables"]["tasks"]["Row"]>;
+        Relationships: [];
+      };
+      task_checklist_items: {
+        Row: {
+          id: string;
+          task_id: string;
+          title: string;
+          is_done: boolean;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Partial<
+          Database["public"]["Tables"]["task_checklist_items"]["Row"]
+        > & {
+          task_id: string;
+          title: string;
+        };
+        Update: Partial<
+          Database["public"]["Tables"]["task_checklist_items"]["Row"]
+        >;
+        Relationships: [];
       };
       incidents: {
         Row: {
@@ -168,6 +212,7 @@ export type Database = {
           title: string;
         };
         Update: Partial<Database["public"]["Tables"]["incidents"]["Row"]>;
+        Relationships: [];
       };
       knowledge_articles: {
         Row: {
@@ -196,6 +241,36 @@ export type Database = {
         Update: Partial<
           Database["public"]["Tables"]["knowledge_articles"]["Row"]
         >;
+        Relationships: [];
+      };
+      feedback_items: {
+        Row: {
+          id: string;
+          event_id: string;
+          source_event_year: number | null;
+          source_type: FeedbackSourceType;
+          source_name: string | null;
+          category: string;
+          title: string;
+          content: string;
+          severity: FeedbackSeverity;
+          status: FeedbackStatus;
+          linked_area_id: string | null;
+          linked_station_id: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Partial<
+          Database["public"]["Tables"]["feedback_items"]["Row"]
+        > & {
+          event_id: string;
+          title: string;
+          content: string;
+        };
+        Update: Partial<
+          Database["public"]["Tables"]["feedback_items"]["Row"]
+        >;
+        Relationships: [];
       };
     };
     Views: Record<string, never>;

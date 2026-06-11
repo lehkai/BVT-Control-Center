@@ -1,116 +1,222 @@
 # Projektstatus
 
-Stand: 2026-05-22
+Stand: 2026-06-11
 
-## Aktueller Stand
+Dieses Dokument beschreibt den verifizierten Ist-Stand des lokalen Workspace.
+Es ist das laufende Arbeitsdokument und wird nach zusammenhaengenden
+Implementierungsschritten aktualisiert.
 
-Das BVT Control Center ist als Next.js App initialisiert, mit Supabase verbunden,
-in GitHub versioniert und auf Vercel produktiv deployed.
+## 1. Kurzfassung
 
-## Repository
+Das BVT Control Center ist als Next.js-App mit Supabase-Anbindung aufgebaut.
+Der lokale Workspace enthaelt einen nutzbaren Orga-Core, ein oeffentliches
+Helferportal, Incident-Erfassung und -Bearbeitung, Feedback-Sichtung sowie eine
+operative Live-Uebersicht.
 
-- GitHub: https://github.com/lehkai/BVT-Control-Center
+Der naechste zusammenhaengende Produktblock ist der Improvement Loop von
+Feedback ueber Improvement bis zur erzeugten Aufgabe.
+
+## 2. Standgrenzen
+
+### Lokaler Workspace
+
 - Branch: `main`
-- Basis-Commit der initialen Projektanlage: `31ffe97 Initial BVT Control Center setup`
+- Letzter Commit: `4265ab5 Document current project status`
+- Lokaler Workspace enthaelt umfangreiche gewollte, uncommittete Aenderungen.
+- Die lokale Implementierung ist weiter als der letzte Commit und das bekannte
+  Production Deployment.
+
+### Git und Produktion
+
 - Remote: `origin`
-- Remote URL: `https://github.com/lehkai/BVT-Control-Center.git`
-
-Neue Pushes auf `main` loesen Vercel-Deployments aus.
-
-## Deployment
-
-- Vercel Project: `lehkai-projects/bvt-control-center`
+- Repository: https://github.com/lehkai/BVT-Control-Center
 - Production URL: https://bvt-control-center.vercel.app
-- Letzter Production Deploy: erfolgreich
-- Deployment ID: `dpl_Fxbstj2uoFLm8SEp2PJKquwv8JAX`
-- Deployment Status: `READY`
+- Letzter lokal nachweisbarer Infrastruktur- und Production-Snapshot ist Commit
+  `4265ab5` vom 2026-05-22.
+- Der aktuelle Production- und Datenbankstand wurde am 2026-06-11 nicht erneut
+  vollstaendig gegen Vercel verifiziert.
+- Die oeffentlichen Production-Routen `/h`, `/h/stations`, `/h/info` und
+  `/h/feedback` liefern `200`, zeigen aber weiterhin den alten
+  Platzhalter-Stand.
 
-Gepruefte Routen:
+### Datenbank
 
-- `/` leitet auf `/h`
-- `/h` liefert `200 OK`
+Im Workspace vorhanden:
 
-## Supabase
+1. `src/db/migrations/0001_phase_1_core_schema.sql`
+2. `src/db/migrations/0002_feedback_loop.sql`
+3. `src/db/migrations/0003_p0_security_hardening.sql`
+4. `src/db/migrations/0004_p0_policy_roles.sql`
+5. `src/db/seed/0001_bvt_2026_demo.sql`
 
-- Supabase Project URL: https://ukcjqfhtkcaqbooklmia.supabase.co
-- Datenbankmigration ausgefuehrt:
-  - `src/db/migrations/0001_phase_1_core_schema.sql`
-- Demo-Seed ausgefuehrt:
-  - `src/db/seed/0001_bvt_2026_demo.sql`
+Supabase-Projektstatus am 2026-06-11: `ACTIVE_HEALTHY`.
 
-Die Datenbank enthaelt damit:
+Das Kernschema und der Demo-Seed sind in Supabase vorhanden, wurden aber
+offenbar vor der Migration-History manuell ausgefuehrt. In der
+Supabase-Migration-History stehen:
 
-- Event `BVT 2026`
-- Bereiche
-- Stationen
-- erste Knowledge Articles
-- erste Demo-Aufgaben
+- `20260523070515 feedback_loop`
+- `20260611135042 p0_security_hardening`
+- `20260611135255 p0_policy_roles`
 
-Noch offen:
+Verifizierte Live-Daten:
 
-- ersten Auth-User anlegen
-- ersten Admin freischalten
+- 1 Event
+- 10 Bereiche
+- 16 Stationen
+- 4 Aufgaben
+- 4 Wissensartikel
+- 1 Feedbackpunkt
 
-Admin-Freischaltung nach Login:
+## 3. Verifizierter lokaler Funktionsstand
 
-```sql
-update public.profiles
-set role = 'admin'
-where email = 'deine-mail@example.com';
-```
+Statuswerte:
 
-## Environment Variables
+- `nutzbar`: zusammenhaengender Ablauf im lokalen Code vorhanden; benoetigte
+  Migrationen muessen in der Zielumgebung ausgefuehrt sein
+- `teilweise`: nutzbarer Ausschnitt vorhanden
+- `Platzhalter`: Route vorhanden, Fachfunktion fehlt
+- `offen`: weder Route noch zusammenhaengende Fachfunktion vorhanden
 
-Lokal:
+| Bereich | Status | Lokaler Stand |
+| --- | --- | --- |
+| Login und Routenschutz | nutzbar | Supabase-Login, Logout, Rollenpruefung und Schutz aller `/orga`-Routen |
+| Rollenverwaltung | offen | Freischaltung derzeit nur manuell per Supabase/SQL |
+| Dashboard | nutzbar | Offene Aufgaben, kritische Aufgaben, offene Incidents und rote Stationen |
+| Aufgabenliste | nutzbar | Filter nach Bereich, Status und Prioritaet |
+| Aufgabendetail | nutzbar | Metadaten, Status, Fortschritt und Checkliste |
+| Aufgabenpflege | teilweise | Status, Fortschritt und Abhaken vorhanden; Inhalte, Verantwortliche und Checklisten-CRUD fehlen |
+| Aufgabenimport | Platzhalter | `/orga/imports` vorhanden |
+| Bereiche | nutzbar | Kennzahlen fuer Stationen, Aufgaben und Incidents |
+| Bereichspflege | offen | Keine redaktionelle Bearbeitung |
+| Stationen Orga | nutzbar | Liste, Verantwortliche, Incidents und Statuswechsel |
+| Stationen Helfer | teilweise | Oeffentliche Liste vorhanden; Detailroute und Stationsanweisungen fehlen |
+| Incident-Erfassung | nutzbar | Oeffentliches Formular mit Station, Prioritaet und Beschreibung |
+| Incident Board | nutzbar | Liste, Filter, Detail und Statuswechsel |
+| Incident-Zuweisung und Kommentare | offen | Datenfelder teilweise vorhanden, Bedienung und Kommentare fehlen |
+| Wissen Orga | nutzbar | Liste und Filter |
+| Wissen Helfer | nutzbar | Oeffentliche freigegebene Artikel |
+| Wissenspflege | offen | Keine redaktionelle Bearbeitung |
+| Feedback-Erfassung oeffentlich | nutzbar | Oeffentliches Formular mit Kategorie, Schwere und Station |
+| Feedback-Erfassung intern | offen | Kein Orga-Formular zum manuellen Anlegen |
+| Feedback-Sichtung | nutzbar | Liste, Filter und Statuswechsel |
+| Improvement Loop | Platzhalter | `/orga/improvements` vorhanden; Datenmodell und Workflow fehlen |
+| Live-Uebersicht | nutzbar | Dringende Aufgaben, offene Incidents und Stationsstatus |
+| Tages-Runbooks | offen | Datenmodell, Tagesrouten und Checkpoints fehlen |
+| Helferstartseite | nutzbar | Mobile Kachelnavigation |
+| Ansprechpartner | Platzhalter | `/h/contacts` vorhanden |
+| Lageplan | Platzhalter | `/h/map` vorhanden |
+| Helfer und Schichten | Platzhalter | Orga-Routen vorhanden; Datenmodell und Import fehlen |
+| Einstellungen | Platzhalter | `/orga/settings` vorhanden |
 
-- `.env.local` ist vorhanden und wird nicht von Git getrackt.
-- `.env.example` dokumentiert die benoetigten Variablen.
+## 4. Lokales Datenmodell
 
-Vercel:
+In Migration `0001` definiert:
 
-- `NEXT_PUBLIC_SUPABASE_URL` gesetzt fuer Production, Preview und Development
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` gesetzt fuer Production, Preview und Development
+- `events`
+- `profiles`
+- `areas`
+- `stations`
+- `station_instructions`
+- `tasks`
+- `task_checklist_items`
+- `incidents`
+- `knowledge_articles`
 
-Der `SUPABASE_SERVICE_ROLE_KEY` ist aktuell nicht gesetzt und soll nur fuer
-Admin-/Server-Skripte verwendet werden.
+In lokaler Migration `0002` definiert:
 
-## Lokale Entwicklung
+- `feedback_items`
 
-Empfohlen:
+In lokaler Migration `0003` definiert:
 
-```bash
-docker compose up web
-```
+- Schutz sicherheitskritischer Profilfelder vor Self-Service-Aenderungen
+- eingeschraenkte anonyme Insert-Policies fuer Incidents und Feedback
+- verbindliche Feedback-Kategorien fuer neue Datensaetze
 
-Alternative:
+In lokaler Migration `0004` definiert:
 
-```bash
-pnpm install
-pnpm dev
-```
+- explizite Datenbankrollen fuer alle bestehenden RLS-Policies
+- anonyme und angemeldete Nutzung freigegebener Helferfunktionen
 
-Lokale URL:
+Noch nicht als Migration vorhanden:
 
-```text
-http://localhost:3000
-```
+- `incident_comments`
+- `improvement_items`
+- `daily_runbooks`
+- `daily_checkpoints`
+- `helpers`
+- `shifts`
+- `shift_assignments`
+- Einkaufsentitaeten
 
-## Validierung
+## 5. Technischer Stand
 
-Zuletzt erfolgreich geprueft:
+- Next.js `16.2.6`, React `19.2.4`, TypeScript und Tailwind CSS 4
+- Supabase Server- und Browser-Clients vorhanden
+- Datenzugriff liegt ueberwiegend in `src/lib/data`
+- Schreibzugriffe erfolgen ueber lokale Server Actions
+- Orga- und Helfer-Shell sowie Navigation vorhanden
+- Oeffentliche Formulare validieren Pflichtfelder und erlaubte Auswahlwerte
+- Fachseiten liefern bei fehlender lokaler Supabase-Konfiguration
+  verstaendliche Empty- oder Hinweiszustaende
 
+## 6. Bekannte Risiken und offene Nachweise
+
+- Die meisten aktuellen Fachfunktionen sowie Migration `0002` sind noch nicht
+  committed oder deployed.
+- Das Kernschema ist nicht in der Supabase-Migration-History registriert,
+  obwohl Tabellen und Seed-Daten vorhanden sind.
+- Es gibt keine automatisierte Testsuite; die Verifikation besteht derzeit aus
+  Lint, TypeScript-Pruefung und Production Build.
+- Datenabfragen und oeffentliche Formulare waehlen derzeit implizit das erste
+  sichtbare Event beziehungsweise die erste sichtbare Station als Eventquelle.
+- Oeffentliche Incident- und Feedback-Formulare haben noch keinen Spam- oder
+  Rate-Limit-Schutz.
+- Server Actions zeigen bei Schreibfehlern nicht durchgaengig einen sichtbaren
+  Fehlerzustand.
+- Oeffentliche Stationslisten koennen Bereichsnamen derzeit wegen der
+  geschuetzten `areas`-Policy nicht aufloesen.
+- Bereichs- und Stationsleitungen besitzen derzeit denselben vollen
+  Orga-Zugriff wie `orga`.
+- Das aktuelle lokale Frontend ist noch nicht nach Vercel deployed; Production
+  zeigt weiterhin den alten Platzhalter-Stand.
+- Das Supabase-Projekt war beim P0-Review `INACTIVE` und wurde fuer die weitere
+  Verifikation erfolgreich wiederhergestellt.
+- Der Security Advisor meldet weiterhin, dass angemeldete Nutzer die
+  `SECURITY DEFINER`-Hilfsfunktionen `current_user_role` und `is_orga_member`
+  direkt aufrufen koennen; beide liefern nur die eigene Rolleninformation.
+- Supabase Auth Leaked Password Protection ist noch deaktiviert.
+- Die Supabase Performance Advisors melden mehrere fehlende
+  Fremdschluessel-Indizes und RLS-Optimierungshinweise.
+
+## 7. Verifikation
+
+Am 2026-06-11 im lokalen Workspace erfolgreich:
+
+- `git diff --check`
 - `pnpm lint`
 - `pnpm exec tsc --noEmit`
 - `pnpm build`
-- `docker compose config`
-- `docker compose build web`
-- `docker compose up web`
-- Vercel Production Build
+- lokaler Read-only-Routentest gegen echte Supabase-Daten:
+  - `/h/stations`: Stationen wie Turnierleitung, Kasse und Spuelmobil sichtbar
+  - `/h/info`: Seed-Wissensartikel sichtbar
+  - `/h/feedback` und `/h/report`: Formulare und Stationsauswahl sichtbar
+  - `/orga/feedback`: ohne Session korrekte Weiterleitung zu `/login`
+- anonyme Rollback-Inserts fuer gueltiges Feedback und gueltige Incidents
+- Ablehnung anonymer Inserts mit internem Status oder ungueltiger Kategorie
+- oeffentlicher Feedback-Submit ueber `/h/feedback` gegen die echte Datenbank:
+  Speicherung und Erfolgszustand verifiziert, Testdatensatz anschliessend
+  geloescht
+- `/orga/feedback` ohne aktive Session: korrekte Weiterleitung zu
+  `/login?next=%2Forga%2Ffeedback`; authentifizierte Sichtung bleibt offen
 
-## Naechste Schritte
+Der Production Build erzeugt 25 Routen. Dynamische Kernrouten fuer Aufgaben,
+Incidents, Feedback, Wissen, Bereiche, Stationen und Live-Ansicht werden
+erfolgreich gebaut.
 
-1. Auth-User in Supabase anlegen.
-2. User per SQL auf `admin` setzen.
-3. Login auf Vercel testen.
-4. Phase 2 starten: Orga Core mit Aufgabenliste, Detailseite, Statuswechsel,
-   Checklisten und Dashboard-Kennzahlen.
+## 8. Dokumentationsregeln
+
+- Produktziel und dauerhafte Anforderungen: `docs/PROJECT_SPECIFICATION.md`
+- Aktueller lokaler und verifizierter Stand: `PROJECT_STATUS.md`
+- Priorisierte offene Arbeit: `PROJECT_PLAN.md`
+- `IMPLEMENTATION_PLAN.md` bleibt nur als historischer Phasenplan erhalten.
